@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://brishab7.github.io/Phone-portfolio/sitemap.xml

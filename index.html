@@ -5,6 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Brishab Chalise — Freelance Web Developer, Pokhara</title>
 <meta name="description" content="Brishab Chalise, freelance web developer in Pokhara, Nepal. PHP, JavaScript and MySQL. Creator of Card Sathi. Tap the icons, swipe between pages.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Brishab Chalise">
+<meta name="keywords" content="Brishab Chalise, freelance web developer Pokhara, PHP developer Nepal, JavaScript developer, Card Sathi, web developer Nepal">
+<link rel="canonical" href="https://brishab7.github.io/Phone-portfolio/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Brishab Chalise">
+<meta property="og:url" content="https://brishab7.github.io/Phone-portfolio/">
+<meta property="og:image" content="https://brishab7.github.io/Phone-portfolio/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Brishab Chalise — Freelance Web Developer, Pokhara">
+<meta name="twitter:description" content="Phone-style portfolio of Brishab Chalise, freelance PHP & JavaScript developer from Pokhara, creator of Card Sathi.">
+<meta name="twitter:image" content="https://brishab7.github.io/Phone-portfolio/og-image.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Brishab Chalise","jobTitle":"Freelance Web Developer","url":"https://brishab7.github.io/Phone-portfolio/","sameAs":["https://brisab.com.np","https://github.com/Brishab7","https://www.instagram.com/brishab6","https://www.linkedin.com/in/brishab-chalise-466116382"],"address":{"@type":"PostalAddress","addressLocality":"Pokhara","addressCountry":"NP"},"email":"mailto:brishabchalise1@gmail.com","telephone":"+9779844923738","knowsAbout":["PHP","JavaScript","MySQL","HTML","CSS","Web Development"]}
+</script>
 <meta name="theme-color" content="#071a17">
 <meta property="og:title" content="Brishab Chalise — Freelance Web Developer">
 <meta property="og:description" content="I build software businesses can actually use. Pokhara, Nepal.">
@@ -228,7 +243,7 @@ a{color:inherit;text-decoration:none}
 .splash small{opacity:.65}
 @media (prefers-reduced-motion:reduce){.splash-logo,.splash h1,.splash p,.splash-open{animation:none}.splash{transition:none}}
 @media (max-width:560px){.stage{height:100svh;min-height:0}}
-</style>
+@media (max-width:560px){.stage{height:var(--app-height,100svh)}.phone{height:var(--app-height,100svh)}}</style>
 </head>
 <body>
 <div class="backdrop" aria-hidden="true">
@@ -696,6 +711,32 @@ a{color:inherit;text-decoration:none}
     splash.classList.add('gone');
     setTimeout(function(){splash.remove();},800);
   });
+})();
+</script>
+
+<script>
+(function(){
+  function setH(){var h=(window.visualViewport?window.visualViewport.height:window.innerHeight);
+    document.documentElement.style.setProperty('--app-height',h+'px');}
+  setH();window.addEventListener('resize',setH);
+  if(window.visualViewport)window.visualViewport.addEventListener('resize',setH);
+  /* Clean URLs: /about /projects ... instead of #about */
+  var base='/Phone-portfolio';
+  function clean(name){
+    try{var url=name?base+'/'+name:base+'/';
+      if(location.pathname!==url)history.pushState({app:name||''},'',url);}catch(e){}
+  }
+  document.addEventListener('click',function(e){
+    var o=e.target.closest('[data-open]');if(o)clean(o.getAttribute('data-open'));
+    var c=e.target.closest('[data-close]');if(c)clean('');
+  });
+  window.addEventListener('popstate',function(){location.reload();});
+  /* Open app from clean URL on load */
+  var qp=new URLSearchParams(location.search).get('p');
+  var m=qp?['',qp]:location.pathname.match(/\/Phone-portfolio\/(about|projects|services|skills|experience|photos|cardsathi|card-sathi|contact)\/?$/);
+  if(m){var name=m[1]==='card-sathi'?'cardsathi':m[1];
+    setTimeout(function(){var t=document.querySelector('[data-open="'+name+'"]');if(t)t.click();
+      var sp=document.getElementById('splash');if(sp)sp.remove();},60);}
 })();
 </script>
 </body>
