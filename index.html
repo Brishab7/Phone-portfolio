@@ -214,6 +214,20 @@ a{color:inherit;text-decoration:none}
   .dock .app-icon{width:54px;height:54px}
   .dots{padding:4px 0 6px}
 }
+
+/* Welcome splash */
+.splash{position:absolute;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:32px;background:radial-gradient(420px 340px at 85% -5%,rgba(242,165,65,.5),transparent 62%),radial-gradient(520px 520px at -10% 60%,rgba(24,140,110,.7),transparent 62%),linear-gradient(165deg,#0d3a2f,#04120f 75%);color:#fff;transition:transform .7s cubic-bezier(.32,.72,.24,1),opacity .7s}
+.splash.gone{transform:translateY(-100%);opacity:.4;pointer-events:none}
+.splash-logo{width:96px;height:96px;border-radius:28px;display:grid;place-items:center;font-size:52px;font-weight:800;background:linear-gradient(145deg,#12755c,#0b2a23);border:1px solid rgba(255,255,255,.3);box-shadow:0 24px 60px rgba(0,0,0,.45);animation:splashPop .9s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes splashPop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.splash h1{font-size:30px;letter-spacing:-.02em;line-height:1.15;animation:splashUp .8s .25s both}
+.splash p{opacity:.85;font-size:15px;animation:splashUp .8s .45s both}
+@keyframes splashUp{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+.splash-open{margin-top:14px;background:#fff;color:#0b2a23;font-weight:800;font-size:16px;border:0;border-radius:999px;padding:15px 34px;cursor:pointer;box-shadow:0 16px 40px rgba(0,0,0,.35);animation:splashPulse 1.6s 1s infinite}
+@keyframes splashPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.splash small{opacity:.65}
+@media (prefers-reduced-motion:reduce){.splash-logo,.splash h1,.splash p,.splash-open{animation:none}.splash{transition:none}}
+@media (max-width:560px){.stage{height:100svh;min-height:0}}
 </style>
 </head>
 <body>
@@ -467,6 +481,14 @@ a{color:inherit;text-decoration:none}
         <div class="lb-imgwrap"><img id="lbImg" alt=""></div>
         <div class="lb-bottom"><span class="lb-cap" id="lbCap"></span><span class="lb-nav"><button id="lbPrev" type="button" aria-label="Previous photo">‹</button><button id="lbNext" type="button" aria-label="Next photo">›</button></span></div>
       </section>
+      
+      <section class="splash" id="splash" aria-label="Welcome">
+        <div class="splash-logo" aria-hidden="true">B</div>
+        <h1>Welcome to<br>Brishab's Personal Mobile</h1>
+        <p>Pokhara, Nepal · Freelance Web Developer</p>
+        <button class="splash-open" id="splashOpen" type="button">Tap to Open 📱</button>
+        <small>Sound on for the full experience 🔊</small>
+      </section>
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </div>
   </div>
@@ -647,6 +669,33 @@ a{color:inherit;text-decoration:none}
  var sx=null;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
  lb.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;
    if(dx>45)show(idx-1); if(dx<-45)show(idx+1); sx=null;},{passive:true});
+})();
+</script>
+
+<script>
+(function(){
+  var splash=document.getElementById('splash'),btn=document.getElementById('splashOpen');
+  if(!splash||!btn)return;
+  function chime(){
+    try{
+      var ctx=new (window.AudioContext||window.webkitAudioContext)();
+      var notes=[523.25,659.25,783.99,1046.5];
+      notes.forEach(function(f,i){
+        var o=ctx.createOscillator(),g=ctx.createGain();
+        o.type='sine';o.frequency.value=f;
+        var t=ctx.currentTime+i*0.13;
+        g.gain.setValueAtTime(0.0001,t);
+        g.gain.exponentialRampToValueAtTime(0.22,t+0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001,t+0.55);
+        o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+0.6);
+      });
+    }catch(e){}
+  }
+  btn.addEventListener('click',function(){
+    chime();
+    splash.classList.add('gone');
+    setTimeout(function(){splash.remove();},800);
+  });
 })();
 </script>
 </body>
