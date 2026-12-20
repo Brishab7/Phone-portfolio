@@ -508,7 +508,7 @@ a{color:inherit;text-decoration:none}
         <div class="splash-logo" aria-hidden="true">B</div>
         <h1>Welcome to<br>Brishab's Personal Mobile</h1>
         <p>Pokhara, Nepal · Freelance Web Developer</p>
-        <button class="splash-open" id="splashOpen" type="button">Tap to Open 📱</button>
+        <button class="splash-open" id="splashOpen" type="button" onclick="var sp=document.getElementById('splash');sp.classList.add('gone');setTimeout(function(){sp.remove()},800)">Tap to Open 📱</button>
         <small>Sound on for the full experience 🔊</small>
       </section>
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
