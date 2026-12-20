@@ -4,8 +4,8 @@
   "description": "Freelance web developer in Pokhara, Nepal. PHP, JavaScript and MySQL.",
   "start_url": "/Phone-portfolio/",
   "display": "standalone",
-  "background_color": "#f7f4ec",
-  "theme_color": "#0b2a23",
+  "background_color": "#f8f6f1",
+  "theme_color": "#0f2a4a",
   "icons": [
     {"src": "favicon.svg", "sizes": "any", "type": "image/svg+xml"}
   ]

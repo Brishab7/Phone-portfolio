@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
 <meta name="author" content="Brishab Chalise">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://brisab.com.np/">
-<meta name="theme-color" content="#0b2a23">
+<meta name="theme-color" content="#0f2a4a">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Brishab Chalise">
 <meta property="og:title" content="Brishab Chalise — Freelance Web Developer, Pokhara">
@@ -25,8 +25,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/style.css?v=20261220b">
-<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark";}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css?v=20261220c">
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark";}catch(e){}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Brishab Chalise","jobTitle":"Freelance Web Developer","url":"https://brisab.com.np/","image":"https://brishab7.github.io/Phone-portfolio/assets/portrait.svg","sameAs":["https://github.com/Brishab7","https://www.instagram.com/brishab6","https://www.linkedin.com/in/brishab-chalise-466116382","https://www.facebook.com/brishab6"],"address":{"@type":"PostalAddress","addressLocality":"Pokhara","addressRegion":"Gandaki Province","addressCountry":"NP"},"email":"mailto:brishabchalise1@gmail.com","telephone":"+9779844923738","alumniOf":{"@type":"CollegeOrUniversity","name":"Prithvi Narayan Campus, Pokhara"},"knowsAbout":["PHP","JavaScript","MySQL","HTML","CSS","Web Development"]}
 </script>
@@ -87,7 +87,8 @@
       <button type="button" role="tab" aria-selected="false" data-filter="ongoing">Ongoing</button>
       <button type="button" role="tab" aria-selected="false" data-filter="code">Code</button>
     </div>
-    <div class="projects">
+    <div class="slider">
+    <div class="projects" id="projectTrack" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Projects — swipe or use arrow buttons">
       <article data-category="live" class="project featured reveal">
         <span class="badge live">Live</span>
         <h3>Card Sathi</h3>
@@ -129,6 +130,13 @@
         <p class="stack">HTML · CSS · JavaScript</p>
         <a class="plink" href="https://brishab7.github.io/Phone-portfolio/" target="_blank" rel="noopener">Try my phone-style portfolio ↗</a>
       </article>
+    </div>
+    <div class="slider-controls">
+      <button class="slider-btn" id="sliderPrev" type="button" aria-label="Previous project">‹</button>
+      <button class="slider-btn" id="sliderNext" type="button" aria-label="Next project">›</button>
+      <div class="slider-dots" id="sliderDots" aria-label="Project position"></div>
+      <span class="slider-hint">Swipe / slide →</span>
+    </div>
     </div>
   </section>
 
@@ -211,7 +219,6 @@
     <div class="about-grid">
       <div class="reveal">
         <p>I’m a 2026 BSc CSIT graduate from Prithvi Narayan Campus, Pokhara, working as a freelance web developer. I care about practical software: clean code, honest design, and products real businesses can use every day — Card Sathi is my proof, live and free for Nepali businesses.</p>
-        <p>Outside work I travel and photograph mountain landscapes — Shikha, Chhusang and Muktinath in the Annapurna Conservation Area are favourites — play football and cricket, and write poetry.</p>
         <p><strong>Languages:</strong> English, Nepali, Hindi · currently studying German and IELTS.</p>
         <div class="cta-row">
           <a class="btn btn-solid" href="https://brisab.com.np/assets/Brishab-Chalise-CV.pdf" download>Download CV</a>
@@ -265,6 +272,6 @@
 </footer>
 <button class="to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/app.js?v=20261220b" defer></script>
+<script src="assets/app.js?v=20261220c" defer></script>
 </body>
 </html>
