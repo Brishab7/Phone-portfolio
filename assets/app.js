@@ -60,17 +60,6 @@
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
 
-  // Dark mode
-  var themeBtn=document.getElementById('themeBtn');
-  function syncTheme(){var dark=document.documentElement.dataset.theme==='dark';
-    if(themeBtn){themeBtn.textContent=dark?'☀️':'🌙';themeBtn.setAttribute('aria-pressed',dark?'true':'false');}}
-  syncTheme();
-  if(themeBtn)themeBtn.addEventListener('click',function(){
-    var next=document.documentElement.dataset.theme==='dark'?'light':'dark';
-    document.documentElement.dataset.theme=next;
-    try{localStorage.setItem('theme',next);}catch(e){}
-    syncTheme();
-  });
   // Project filters
   var tabs=document.querySelectorAll('[data-filter]');
   tabs.forEach(function(tab){tab.addEventListener('click',function(){
