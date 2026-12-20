@@ -111,3 +111,49 @@ h3{font-size:20px;color:var(--pine);margin-bottom:8px}
   .reveal{opacity:1;transform:none;transition:none}
   .btn,.toast{transition:none}
 }
+
+/* senior upgrade */
+:root{--heading:#0b2a23;--alt:#efe9da;--body-text:#33473f;--topbar:rgba(247,244,236,.92)}
+[data-theme="dark"]{--pine:#0e4d3f;--heading:#e9f2ec;--ink:#e9f2ec;--muted:#a7bcb2;--paper:#071a17;--card:#0d2a24;--line:rgba(255,255,255,.14);--alt:#0a231e;--body-text:#c8d8d0;--topbar:rgba(7,26,23,.92)}
+body,h1,h2,h3,.card,.project,.topbar,.section.alt{transition:background-color .35s ease,color .35s ease,border-color .35s ease}
+h1,h2,h3,.brand,.hero-facts strong{color:var(--heading)}
+.lead,.about-grid p{color:var(--body-text)}
+.card p,.t-item p{color:var(--body-text)}
+.section.alt{background:var(--alt)}
+.topbar{background:var(--topbar)}
+.topbar.scrolled{box-shadow:0 12px 34px rgba(0,0,0,.14)}
+.theme-btn{background:var(--card);border:1px solid var(--line);border-radius:999px;width:44px;height:44px;font-size:19px;cursor:pointer;flex:0 0 auto}
+.skip-link{position:absolute;left:-999px;top:0;background:var(--pine);color:#fff;padding:12px 18px;z-index:100;border-radius:0 0 14px 0;font-weight:700}
+.skip-link:focus{left:0}
+.nav a.active{color:var(--pine2);text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--saffron);text-decoration-thickness:3px}
+.hero-in{animation:heroIn .8s ease both}.hero-in.delay{animation-delay:.15s}
+@keyframes heroIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.currently{margin-top:18px;background:var(--card);border:1px solid var(--line);border-left:5px solid #16a34a;border-radius:18px;padding:16px 18px;max-width:520px}
+.currently strong{display:flex;align-items:center;gap:9px;color:var(--heading)}
+.currently p{color:var(--body-text);margin-top:4px}
+.currently-time{font-family:"JetBrains Mono",monospace;font-size:13px}
+.tech-strip{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:22px 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-family:"JetBrains Mono",monospace;font-size:13.5px;font-weight:700;color:var(--muted)}
+.tech-strip span{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.filter-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:-8px 0 24px}
+.filter-tabs button{font:inherit;font-weight:700;padding:10px 20px;border-radius:999px;border:2px solid var(--pine);background:transparent;color:var(--heading);cursor:pointer}
+.filter-tabs button.active{background:var(--pine);color:#fff}
+.project.hide{display:none}
+.packages .card{display:flex;flex-direction:column;gap:12px}
+.packages ul{list-style:none;display:flex;flex-direction:column;gap:8px;color:var(--body-text);flex:1}
+.packages li::before{content:"✓ ";color:#16a34a;font-weight:800}
+.featured-pack{border:2px solid var(--saffron);box-shadow:0 18px 44px rgba(242,165,65,.22)}
+.pack-note{margin-top:18px;color:var(--muted)}
+.process{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.process li{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+.process strong{color:var(--heading);font-size:18px}
+.process p{color:var(--body-text);margin-top:8px}
+.faq{display:flex;flex-direction:column;gap:12px;max-width:820px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 22px}
+.faq summary{font-weight:800;color:var(--heading);cursor:pointer;font-size:17px}
+.faq p{color:var(--body-text);margin-top:10px}
+.faq a{font-weight:700;color:var(--pine2);text-decoration:underline}
+[data-theme="dark"] .faq a,[data-theme="dark"] .plink{color:var(--saffron)}
+.to-top{position:fixed;right:22px;bottom:22px;width:52px;height:52px;border-radius:50%;border:0;background:var(--pine);color:#fff;font-size:24px;font-weight:800;cursor:pointer;box-shadow:0 16px 38px rgba(0,0,0,.28);opacity:0;pointer-events:none;transform:translateY(14px);transition:.3s;z-index:90}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+@media(max-width:860px){.nav{background:var(--paper)}}
+@media(prefers-reduced-motion:reduce){.hero-in{animation:none}body,h1,h2,h3,.card,.project,.topbar,.to-top{transition:none}}

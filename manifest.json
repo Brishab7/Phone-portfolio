@@ -1,0 +1,12 @@
+{
+  "name": "Brishab Chalise — Freelance Web Developer",
+  "short_name": "Brishab",
+  "description": "Freelance web developer in Pokhara, Nepal. PHP, JavaScript and MySQL.",
+  "start_url": "/Phone-portfolio/",
+  "display": "standalone",
+  "background_color": "#f7f4ec",
+  "theme_color": "#0b2a23",
+  "icons": [
+    {"src": "favicon.svg", "sizes": "any", "type": "image/svg+xml"}
+  ]
+}

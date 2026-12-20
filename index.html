@@ -24,32 +24,36 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark";}catch(e){}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Brishab Chalise","jobTitle":"Freelance Web Developer","url":"https://brisab.com.np/","image":"https://brishab7.github.io/Phone-portfolio/assets/portrait.svg","sameAs":["https://github.com/Brishab7","https://www.instagram.com/brishab6","https://www.linkedin.com/in/brishab-chalise-466116382","https://www.facebook.com/brishab6"],"address":{"@type":"PostalAddress","addressLocality":"Pokhara","addressRegion":"Gandaki Province","addressCountry":"NP"},"email":"mailto:brishabchalise1@gmail.com","telephone":"+9779844923738","alumniOf":{"@type":"CollegeOrUniversity","name":"Prithvi Narayan Campus, Pokhara"},"knowsAbout":["PHP","JavaScript","MySQL","HTML","CSS","Web Development"]}
 </script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar">
   <a class="brand" href="#top" aria-label="Brishab Chalise home"><span class="brand-mark">B.</span><span>Brishab Chalise<small>brisab.com.np</small></span></a>
+  <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle dark mode" aria-pressed="false">🌙</button>
   <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav" aria-label="Main">
     <a href="#work">Work</a><a href="#services">Services</a><a href="#skills">Skills</a>
-    <a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a href="#experience">Experience</a><a href="#process">Process</a><a href="#faq">FAQ</a><a href="#about">About</a><a href="#contact">Contact</a>
     <a class="nav-cta" href="https://wa.me/9779844923738" target="_blank" rel="noopener">Hire me</a>
   </nav>
 </header>
 
-<main id="top">
+<main id="main">
   <!-- HERO -->
   <section class="hero">
-    <div class="hero-copy reveal">
+    <div class="hero-copy hero-in">
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Available for projects · Pokhara, Nepal</p>
       <h1>I build software businesses can actually use.</h1>
       <p class="lead">I’m <strong>Brishab Chalise</strong>, a freelance web developer specialising in <strong>PHP and JavaScript</strong> — business websites, web applications and admin systems, built clean and shipped live.</p>
       <div class="cta-row">
         <a class="btn btn-solid" href="https://wa.me/9779844923738" target="_blank" rel="noopener">Hire me on WhatsApp</a>
-        <a class="btn btn-ghost" href="https://brisab.com.np/assets/Brishab-Chalise-CV.pdf">Download CV</a>
+        <a class="btn btn-ghost" href="https://brisab.com.np/assets/Brishab-Chalise-CV.pdf" download>Download CV</a>
         <a class="btn btn-ghost" href="#work">See my work</a>
       </div>
       <ul class="hero-facts">
@@ -57,53 +61,68 @@
         <li><strong>PHP + JS</strong><span>With MySQL behind it</span></li>
         <li><strong>Card Sathi</strong><span>Live product, built &amp; shipped</span></li>
       </ul>
+      <aside class="currently" aria-label="Current status">
+        <strong><span class="dot" aria-hidden="true"></span> Currently</strong>
+        <p>Available for freelance projects and remote roles.</p>
+        <p class="currently-time">Pokhara, Nepal · <span id="currentlyTime">—</span></p>
+      </aside>
     </div>
-    <figure class="hero-photo reveal">
+    <figure class="hero-photo hero-in delay">
       <img src="assets/portrait.svg" alt="Brishab Chalise, freelance web developer from Pokhara" width="800" height="1069">
       <figcaption>Brishab Chalise · Pokhara, 28.2096° N, 83.9856° E</figcaption>
     </figure>
   </section>
 
+  <div class="tech-strip" aria-label="Tech stack">
+    <span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span><span>MySQL</span><span>Bootstrap</span><span>Tailwind CSS</span><span>Git &amp; GitHub</span>
+  </div>
+
   <!-- WORK -->
   <section class="section" id="work">
     <p class="eyebrow">Selected work</p>
     <h2>Things I’ve built and shipped</h2>
+    <div class="filter-tabs" role="tablist" aria-label="Filter projects">
+      <button type="button" role="tab" aria-selected="true" data-filter="all" class="active">All</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="live">Live</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="ongoing">Ongoing</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="code">Code</button>
+    </div>
     <div class="projects">
-      <article class="project featured reveal">
+      <article data-category="live" class="project featured reveal">
         <span class="badge live">Live</span>
         <h3>Card Sathi</h3>
         <p>Free digital visiting cards with QR for businesses in Nepal — register in minutes, pick from 15 designs, download a QR visiting-card photo customers scan to open your card. Registration, directory, owner admin panel.</p>
         <p class="stack">HTML · CSS · JavaScript · QR · GitHub Pages</p>
         <a class="plink" href="https://brishab7.github.io/card-sathi/" target="_blank" rel="noopener">brishab7.github.io/card-sathi ↗</a>
       </article>
-      <article class="project reveal">
+      <article data-category="live" class="project reveal">
         <span class="badge live">Live</span>
         <h3>HealWell Healthcare</h3>
         <p>Healthcare website for HealWell Healthcare, Pokhara — services, team and patient information with a clean, trustworthy design.</p>
         <p class="stack">PHP · MySQL · Responsive design</p>
         <a class="plink" href="https://healwellhc.com" target="_blank" rel="noopener">healwellhc.com ↗</a>
       </article>
-      <article class="project reveal">
+      <article data-category="ongoing" class="project reveal">
         <span class="badge ongoing">Ongoing</span>
         <h3>Hisab-Kitab</h3>
         <p>A money-tracking web app with personal and freelance rupee wallets, monthly totals, category breakdowns and search — built to replace messy spreadsheets.</p>
         <p class="stack">JavaScript · Web app · Finance</p>
       </article>
-      <article class="project reveal">
+      <article data-category="code" class="project reveal">
         <span class="badge code">Code</span>
         <h3>Pokhara Cafe</h3>
         <p>Complete PHP/MySQL cafe system — menu, gallery, table reservations, feedback and an admin panel to manage it all.</p>
         <p class="stack">PHP · MySQL · Admin panel</p>
         <a class="plink" href="https://github.com/Brishab7/cafe" target="_blank" rel="noopener">github.com/Brishab7/cafe ↗</a>
       </article>
-      <article class="project reveal">
+      <article data-category="code" class="project reveal">
         <span class="badge code">Code</span>
         <h3>Store Management</h3>
         <p>PHP store-management system for products, stock and day-to-day shop records.</p>
         <p class="stack">PHP · MySQL · CRUD</p>
         <a class="plink" href="https://github.com/Brishab7/Store" target="_blank" rel="noopener">github.com/Brishab7/Store ↗</a>
       </article>
-      <article class="project reveal">
+      <article data-category="live" class="project reveal">
         <span class="badge fun">Just for fun</span>
         <h3>Phone-Style Portfolio</h3>
         <p>My portfolio reimagined as a mobile phone — home screen, apps, notification panel and photo gallery. A small experiment in playful UI.</p>
@@ -124,6 +143,18 @@
       <article class="card reveal"><h3>Website Redesign</h3><p>An old or basic-looking site, rebuilt into a modern, trustworthy one — without losing what already works.</p></article>
       <article class="card reveal"><h3>Maintenance &amp; Support</h3><p>Updates, fixes, speed and small improvements, handled reliably after launch.</p></article>
     </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section class="section" id="packages">
+    <p class="eyebrow">Packages</p>
+    <h2>Ways to work with me</h2>
+    <div class="cards packages">
+      <article class="card reveal"><h3>Starter Website</h3><p>For a new business that needs a professional online presence.</p><ul><li>Custom responsive design</li><li>Essential pages + contact form</li><li>WhatsApp &amp; social links</li><li>Basic SEO setup</li></ul><a class="btn btn-ghost" href="#contact">Get a quote</a></article>
+      <article class="card reveal featured-pack"><h3>Business Web App</h3><p>For businesses that need software, not just pages.</p><ul><li>PHP/MySQL backend + admin panel</li><li>Records, bookings or dashboards</li><li>Secure login &amp; data management</li><li>Training on how to use it</li></ul><a class="btn btn-solid" href="https://wa.me/9779844923738" target="_blank" rel="noopener">Get a quote</a></article>
+      <article class="card reveal"><h3>Care &amp; Maintenance</h3><p>For an existing website that needs looking after.</p><ul><li>Updates &amp; bug fixes</li><li>Speed &amp; small improvements</li><li>Content changes</li><li>Priority support on WhatsApp</li></ul><a class="btn btn-ghost" href="#contact">Get a quote</a></article>
+    </div>
+    <p class="pack-note">Every project is different — tell me what you need and I’ll give you an honest quote before we start.</p>
   </section>
 
   <!-- SKILLS -->
@@ -147,6 +178,32 @@
     </div>
   </section>
 
+  <!-- PROCESS -->
+  <section class="section" id="process">
+    <p class="eyebrow">Process</p>
+    <h2>How we’ll work together</h2>
+    <ol class="process">
+      <li class="reveal"><strong>01 · Discover</strong><p>We talk about your business, goals and what the website must do. You get an honest quote.</p></li>
+      <li class="reveal"><strong>02 · Design</strong><p>I design the look and structure, and you review it before I build.</p></li>
+      <li class="reveal"><strong>03 · Build</strong><p>Clean HTML, CSS, JavaScript and PHP/MySQL — tested on mobile and desktop.</p></li>
+      <li class="reveal"><strong>04 · Launch &amp; support</strong><p>We go live on your domain, and I stay available for updates and help.</p></li>
+    </ol>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section alt" id="faq">
+    <p class="eyebrow">FAQ</p>
+    <h2>Common questions</h2>
+    <div class="faq">
+      <details><summary>How long does a website take?</summary><p>It depends on size — a starter business website is usually much faster than a custom web app with an admin panel. After our first talk I’ll give you a realistic timeline before we start.</p></details>
+      <details><summary>Do you work remotely with clients outside Nepal?</summary><p>Yes. I work remotely from Pokhara and communicate over WhatsApp and email, so clients anywhere in the world can work with me.</p></details>
+      <details><summary>What stack do you build with?</summary><p>HTML, CSS and JavaScript on the front end, PHP and MySQL on the back end, with Bootstrap or Tailwind CSS and Git/GitHub. Practical, proven tools that are easy to host and maintain.</p></details>
+      <details><summary>Can you redesign my existing website?</summary><p>Yes — redesign is one of my services. I rebuild the design into a modern, trustworthy site while keeping what already works, like your content and contact details.</p></details>
+      <details><summary>Do you support the site after launch?</summary><p>Yes. My Care &amp; Maintenance package covers updates, fixes, speed and small improvements after launch, with support on WhatsApp.</p></details>
+      <details><summary>How do we start?</summary><p>Message me on <a href="https://wa.me/9779844923738" target="_blank" rel="noopener">WhatsApp</a> or email <a href="mailto:brishabchalise1@gmail.com">brishabchalise1@gmail.com</a> with what you want to build. I reply personally, usually the same day.</p></details>
+    </div>
+  </section>
+
   <!-- ABOUT -->
   <section class="section" id="about">
     <p class="eyebrow">About</p>
@@ -157,7 +214,7 @@
         <p>Outside work I travel and photograph mountain landscapes — Shikha, Chhusang and Muktinath in the Annapurna Conservation Area are favourites — play football and cricket, and write poetry.</p>
         <p><strong>Languages:</strong> English, Nepali, Hindi · currently studying German and IELTS.</p>
         <div class="cta-row">
-          <a class="btn btn-solid" href="https://brisab.com.np/assets/Brishab-Chalise-CV.pdf">Download CV</a>
+          <a class="btn btn-solid" href="https://brisab.com.np/assets/Brishab-Chalise-CV.pdf" download>Download CV</a>
           <a class="btn btn-ghost" href="https://github.com/Brishab7" target="_blank" rel="noopener">GitHub ↗</a>
           <a class="btn btn-ghost" href="https://www.linkedin.com/in/brishab-chalise-466116382" target="_blank" rel="noopener">LinkedIn ↗</a>
         </div>
@@ -193,6 +250,11 @@
         <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/brishab-chalise-466116382" target="_blank" rel="noopener">Brishab Chalise</a></li>
         <li><span>Location</span>Pokhara, Gandaki Province, Nepal · <span id="localTime">—</span></li>
       </ul>
+      <aside class="currently" aria-label="Current status">
+        <strong><span class="dot" aria-hidden="true"></span> Currently</strong>
+        <p>Available for freelance projects and remote roles.</p>
+        <p class="currently-time">Pokhara, Nepal · <span id="currentlyTime">—</span></p>
+      </aside>
     </div>
   </section>
 </main>
@@ -201,6 +263,7 @@
   <p>© <span id="year">2026</span> Brishab Chalise · Pokhara, Nepal</p>
   <p><a href="https://brishab7.github.io/Phone-portfolio/" target="_blank" rel="noopener">Try my phone-style portfolio 📱</a></p>
 </footer>
+<button class="to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="assets/app.js" defer></script>
 </body>
