@@ -1,28 +1,33 @@
-Brishab Chalise - brisab.com.np main website (server-friendly split version)
-==========================================================================
+BRISHAB CHALISE — PROFESSIONAL MAIN WEBSITE (brisab.com.np)
+============================================================
 
-WHY THIS VERSION?
-The old single index.html was 1.8MB with all photos embedded inside it as
-base64 text. Many shared hosts delete such files automatically (antivirus /
-Imunify360 / ModSecurity sees a huge HTML full of encoded data and flags it).
-This version keeps index.html small and puts photos, CSS and JavaScript in
-normal separate files, so the server should accept it.
+This is the recruiter/client-facing main website. The fun phone-style
+portfolio stays separate at https://brishab7.github.io/Phone-portfolio/
+and is linked from this site ("Try my phone-style portfolio").
 
 UPLOAD STEPS
-1. Backup your old website first (download public_html or use cPanel backup).
-2. Open cPanel > File Manager > public_html.
-3. Upload brisab-main-website-server.zip into public_html.
-4. Right-click the ZIP > Extract. index.html must be directly inside
-   public_html, with the assets folder beside it.
-5. Open https://brisab.com.np and https://brisab.com.np/about to check.
+1. Back up the current website first (download public_html or use the
+   hosting backup tool).
+2. Upload this ZIP to public_html in cPanel File Manager.
+3. Extract it there — index.html and the assets/ folder must sit at the
+   root of public_html (not inside another folder).
+4. Open https://brisab.com.np and hard-refresh (Ctrl+F5 / clear cache).
+5. Check: hero photo, Download CV, WhatsApp button, contact form,
+   Card Sathi link, phone-portfolio link.
 
-IF index.html STILL GETS DELETED
-- cPanel > Virus Scanner / Imunify360: check the quarantine/history and
-  whitelist or restore the file.
-- cPanel > ModSecurity: check logs; temporarily disable for this domain
-  only if your host allows it, then re-enable and ask support to whitelist.
-- Check upload/file-size limits in cPanel.
-- Ask host support: "My index.html is deleted immediately after upload.
-  Please check Imunify360/ModSecurity logs for brisab.com.np and whitelist it."
-- Upload via FTP (FileZilla) instead of File Manager and watch the result.
-Never share your hosting password in chat.
+FILES
+- index.html            small page file (host-safe, no embedded photos)
+- assets/style.css      design
+- assets/app.js         menu, animations, copy-email, local time
+- assets/portrait.jpg   main photo
+- assets/photo-*.jpg    about-section photos
+- assets/Brishab-Chalise-CV.pdf
+- favicon files, robots.txt, sitemap.xml (SEO)
+
+NOTE
+If index.html ever disappears after upload, the host antivirus is
+quarantining files — check cPanel Virus Scanner / Imunify and ask the
+host to whitelist brisab.com.np. This package keeps index.html small
+with separate asset files to avoid that.
+
+GitHub Pages copy: https://brishab7.github.io/Phone-portfolio/ (canonical remains https://brisab.com.np/)
