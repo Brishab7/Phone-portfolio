@@ -157,3 +157,5 @@ h1,h2,h3,.brand,.hero-facts strong{color:var(--heading)}
 .to-top.show{opacity:1;pointer-events:auto;transform:none}
 @media(max-width:860px){.nav{background:var(--paper)}}
 @media(prefers-reduced-motion:reduce){.hero-in{animation:none}body,h1,h2,h3,.card,.project,.topbar,.to-top{transition:none}}
+
+.brand-photo{width:44px;height:44px;border-radius:14px;object-fit:cover;object-position:top;border:2px solid var(--saffron,#f2a541)}
