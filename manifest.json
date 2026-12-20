@@ -5,7 +5,7 @@
   "start_url": "/Phone-portfolio/",
   "display": "standalone",
   "background_color": "#f8f6f1",
-  "theme_color": "#0f2a4a",
+  "theme_color": "#111111",
   "icons": [
     {"src": "favicon.svg", "sizes": "any", "type": "image/svg+xml"}
   ]
