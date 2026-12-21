@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="assets/style.css?v=20261220e">
+<link rel="stylesheet" href="assets/style.css?v=light-slider-1">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Brishab Chalise","jobTitle":"Freelance Web Developer","url":"https://brisab.com.np/","image":"https://brishab7.github.io/Phone-portfolio/assets/portrait.svg","sameAs":["https://github.com/Brishab7","https://www.instagram.com/brishab6","https://www.linkedin.com/in/brishab-chalise-466116382","https://www.facebook.com/brishab6"],"address":{"@type":"PostalAddress","addressLocality":"Pokhara","addressRegion":"Gandaki Province","addressCountry":"NP"},"email":"mailto:brishabchalise1@gmail.com","telephone":"+9779844923738","alumniOf":{"@type":"CollegeOrUniversity","name":"Prithvi Narayan Campus, Pokhara"},"knowsAbout":["PHP","JavaScript","MySQL","HTML","CSS","Web Development"]}
 </script>
@@ -37,7 +37,7 @@
   <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav" aria-label="Main">
     <a href="#work">Work</a><a href="#services">Services</a><a href="#skills">Skills</a>
-    <a href="#experience">Experience</a><a href="#process">Process</a><a href="#faq">FAQ</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a href="#experience">Experience</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a>
     <a class="nav-cta" href="https://wa.me/9779844923738" target="_blank" rel="noopener">Hire me</a>
   </nav>
 </header>
@@ -142,12 +142,20 @@
   <section class="section alt" id="services">
     <p class="eyebrow">Services</p>
     <h2>What I can build for you</h2>
-    <div class="cards">
+    <div class="slider">
+    <div class="cards slider-track" id="serviceTrack" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Services — swipe or use arrow buttons">
       <article class="card reveal"><h3>Business Websites</h3><p>Fast, professional websites for shops, cafes, clinics and companies — designed to turn visitors into customers.</p></article>
       <article class="card reveal"><h3>Web Apps &amp; Dashboards</h3><p>Custom tools for records, money, bookings and reports — the software your daily work actually needs.</p></article>
       <article class="card reveal"><h3>PHP Backend &amp; Admin Panels</h3><p>Secure logins, databases and admin panels in PHP/MySQL so you can manage your own content.</p></article>
       <article class="card reveal"><h3>Website Redesign</h3><p>An old or basic-looking site, rebuilt into a modern, trustworthy one — without losing what already works.</p></article>
       <article class="card reveal"><h3>Maintenance &amp; Support</h3><p>Updates, fixes, speed and small improvements, handled reliably after launch.</p></article>
+    </div>
+    <div class="slider-controls">
+      <button class="slider-btn" id="servicePrev" type="button" aria-label="Previous service">‹</button>
+      <button class="slider-btn" id="serviceNext" type="button" aria-label="Next service">›</button>
+      <div class="slider-dots" id="serviceDots" aria-label="service position"></div>
+      <span class="slider-hint">Swipe / slide →</span>
+    </div>
     </div>
   </section>
 
@@ -155,10 +163,18 @@
   <section class="section" id="packages">
     <p class="eyebrow">Packages</p>
     <h2>Ways to work with me</h2>
-    <div class="cards packages">
+    <div class="slider">
+    <div class="cards packages slider-track" id="packageTrack" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Packages — swipe or use arrow buttons">
       <article class="card reveal"><h3>Starter Website</h3><p>For a new business that needs a professional online presence.</p><ul><li>Custom responsive design</li><li>Essential pages + contact form</li><li>WhatsApp &amp; social links</li><li>Basic SEO setup</li></ul><a class="btn btn-ghost" href="#contact">Get a quote</a></article>
       <article class="card reveal featured-pack"><h3>Business Web App</h3><p>For businesses that need software, not just pages.</p><ul><li>PHP/MySQL backend + admin panel</li><li>Records, bookings or dashboards</li><li>Secure login &amp; data management</li><li>Training on how to use it</li></ul><a class="btn btn-solid" href="https://wa.me/9779844923738" target="_blank" rel="noopener">Get a quote</a></article>
       <article class="card reveal"><h3>Care &amp; Maintenance</h3><p>For an existing website that needs looking after.</p><ul><li>Updates &amp; bug fixes</li><li>Speed &amp; small improvements</li><li>Content changes</li><li>Priority support on WhatsApp</li></ul><a class="btn btn-ghost" href="#contact">Get a quote</a></article>
+    </div>
+    <div class="slider-controls">
+      <button class="slider-btn" id="packagePrev" type="button" aria-label="Previous package">‹</button>
+      <button class="slider-btn" id="packageNext" type="button" aria-label="Next package">›</button>
+      <div class="slider-dots" id="packageDots" aria-label="package position"></div>
+      <span class="slider-hint">Swipe / slide →</span>
+    </div>
     </div>
     <p class="pack-note">Every project is different — tell me what you need and I’ll give you an honest quote before we start.</p>
   </section>
@@ -196,19 +212,6 @@
     </ol>
   </section>
 
-  <!-- FAQ -->
-  <section class="section alt" id="faq">
-    <p class="eyebrow">FAQ</p>
-    <h2>Common questions</h2>
-    <div class="faq">
-      <details><summary>How long does a website take?</summary><p>It depends on size — a starter business website is usually much faster than a custom web app with an admin panel. After our first talk I’ll give you a realistic timeline before we start.</p></details>
-      <details><summary>Do you work remotely with clients outside Nepal?</summary><p>Yes. I work remotely from Pokhara and communicate over WhatsApp and email, so clients anywhere in the world can work with me.</p></details>
-      <details><summary>What stack do you build with?</summary><p>HTML, CSS and JavaScript on the front end, PHP and MySQL on the back end, with Bootstrap or Tailwind CSS and Git/GitHub. Practical, proven tools that are easy to host and maintain.</p></details>
-      <details><summary>Can you redesign my existing website?</summary><p>Yes — redesign is one of my services. I rebuild the design into a modern, trustworthy site while keeping what already works, like your content and contact details.</p></details>
-      <details><summary>Do you support the site after launch?</summary><p>Yes. My Care &amp; Maintenance package covers updates, fixes, speed and small improvements after launch, with support on WhatsApp.</p></details>
-      <details><summary>How do we start?</summary><p>Message me on <a href="https://wa.me/9779844923738" target="_blank" rel="noopener">WhatsApp</a> or email <a href="mailto:brishabchalise1@gmail.com">brishabchalise1@gmail.com</a> with what you want to build. I reply personally, usually the same day.</p></details>
-    </div>
-  </section>
 
   <!-- ABOUT -->
   <section class="section" id="about">
@@ -233,9 +236,9 @@
 
   <!-- CONTACT -->
   <section class="section contact" id="contact">
-    <p class="eyebrow light">Contact</p>
+    <p class="eyebrow">Contact</p>
     <h2>Let’s build something useful</h2>
-    <p class="lead light">Tell me about your project — I reply personally, usually the same day.</p>
+    <p class="lead">Tell me about your project — I reply personally, usually the same day.</p>
     <div class="contact-grid">
       <form class="contact-form" action="https://formsubmit.co/officialbrishab@gmail.com" method="POST">
         <input type="hidden" name="_subject" value="New project enquiry — brisab.com.np">
@@ -269,6 +272,6 @@
 </footer>
 <button class="to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/app.js?v=20261220e" defer></script>
+<script src="assets/app.js?v=light-slider-1" defer></script>
 </body>
 </html>

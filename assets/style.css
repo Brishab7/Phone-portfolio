@@ -172,3 +172,19 @@ h1,h2,h3,.brand,.hero-facts strong{color:var(--heading)}
 .slider-dots button.active{background:var(--saffron);transform:scale(1.25)}
 .slider-hint{color:var(--muted);font-size:13.5px;margin-left:auto}
 @media(max-width:640px){.slider-hint{display:none}.project{flex-basis:92%}}
+
+/* light fixes + generic sliders (2026-12-21) */
+.project.featured{background:#fff8e7;color:var(--ink);border:2px solid var(--saffron);box-shadow:0 18px 44px rgba(201,162,39,.20)}
+.project.featured h3{color:var(--black)}
+.project.featured .plink{color:var(--gold-dark)}
+.section.contact{background:#ede9e0;color:var(--ink)}
+.section.contact h2{color:var(--black)}
+.contact-form input,.contact-form textarea{border:1px solid var(--line);background:#fff;color:var(--ink)}
+.contact-list span:first-child{color:var(--gold-dark)}
+.contact-list a:hover{color:var(--gold-dark)}
+.copy{background:rgba(17,17,17,.08);color:var(--black)}
+.slider-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;padding:6px 4px 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.slider-track::-webkit-scrollbar{display:none}
+.slider-track>.card{flex:0 0 min(380px,88%);scroll-snap-align:start}
+.packages.slider-track>.card{flex-basis:min(430px,92%)}
+@media(max-width:640px){.slider-track>.card{flex-basis:92%}}
